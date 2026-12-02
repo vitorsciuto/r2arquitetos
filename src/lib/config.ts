@@ -19,18 +19,21 @@ export const nomeIndice = (d: { titulo: string; tituloCurto: string }) => (d.tit
  *  cartão do índice, og:image:alt padrão e flyer (FOTO_ALT em gerar-flyer-r2.py). */
 export const LEGENDA_LAUSANNE = 'Fachada do Edifício Lausanne, de Franz Heep: venezianas vinho, verdes e cinza';
 
-/** Foto de cada obra nos índices (home e /projetos) e na imagem de compartilhamento da página do projeto. */
+/**
+ * Foto de cada obra nos índices (home e /projetos) e na imagem de compartilhamento da página do projeto.
+ * Padrão visual (02/12/2026): todas na mesma perspectiva, frontal, com o ponto de fuga no centro e
+ * a câmera na altura dos olhos, como a ilha da Cozinha Tremembé (003). Legendas: as da curadoria.
+ */
 export interface Quadro { pasta: string; arquivo: string; posicao: string; legenda: string }
 export const quadros: Record<string, Quadro> = {
-  '01': { pasta: 'home', arquivo: '002_804b1d55.jpg', posicao: '50% 30%', legenda: 'Volume branco do pavimento superior sobre a base de tijolos aparentes e caixilhos de madeira' },
-  // o apartamento, não o prédio: a capa mostra o projeto do escritório
-  '02': { pasta: '02-louveira-1', arquivo: '005_81f5fe68.jpg', posicao: '50% 35%', legenda: 'Sala com caixilharia recuperada, tacos de peroba e vista para as copas das árvores' },
-  '04': { pasta: 'capas-projetos', arquivo: '004_1039f688.jpg', posicao: '50% 50%', legenda: 'Porta de vidro do restaurante, balcão de mármore e piso xadrez verde e branco' },
-  '05': { pasta: 'capas-projetos', arquivo: '005_4605555f.jpg', posicao: '45% 50%', legenda: 'Pergolado de madeira e aço sobre as floriculturas da nova praça' },
-  '06': { pasta: 'capas-projetos', arquivo: '006_cff1282f.jpg', posicao: '50% 50%', legenda: LEGENDA_LAUSANNE },
-  '08': { pasta: '08-studio-bh', arquivo: '002_992e4501.jpg', posicao: '50% 50%', legenda: 'Estante de madeira com cabideiro, nichos iluminados e cozinha compacta' },
-  '07': { pasta: '07-cozinha-tremembe', arquivo: '006_ad101a9f.jpg', posicao: '50% 50%', legenda: 'A cozinha vista do ambiente vizinho, sob o forro de madeira' },
-  '09': { pasta: '09-lausanne-14', arquivo: '003_622720f6.jpg', posicao: '50% 50%', legenda: 'A estante vista do estar: prateleiras de madeira, painel ripado e a mesa de jantar' },
+  '01': { pasta: '01-casa-de-praia', arquivo: '011_9f8a8926.jpg', posicao: '50% 50%', legenda: 'Deck de madeira ao longo da piscina, sob o pavimento superior com venezianas' },
+  '02': { pasta: '02-louveira-1', arquivo: '009_a884a917.jpg', posicao: '50% 50%', legenda: 'Cozinha e espaço de trabalho junto à caixilharia da fachada' },
+  '04': { pasta: '04-guanabara', arquivo: '009_b66571d9.jpg', posicao: '50% 50%', legenda: 'Salão com pilares e vigas recuperados, mesas de madeira e piso xadrez verde e branco' },
+  '05': { pasta: '05-praca-roosevelt', arquivo: '009_8a072393.jpg', posicao: '50% 50%', legenda: 'Sob o pergolado: caixas de vidro das floriculturas e forro de madeira' },
+  '06': { pasta: '06-lausanne', arquivo: '006_405400d9.jpg', posicao: '50% 50%', legenda: 'Sala de estar com o caixilho original aberto para as árvores' },
+  '07': { pasta: '07-cozinha-tremembe', arquivo: '003_45c36012.jpg', posicao: '50% 50%', legenda: 'A cozinha no eixo: ilha à frente, bancada sob as janelas à direita' },
+  '08': { pasta: '08-studio-bh', arquivo: '001_6416b6dc.jpg', posicao: '50% 50%', legenda: 'Cama sob a prateleira corrida e a composição de quadros' },
+  '09': { pasta: '09-lausanne-14', arquivo: '014_e7c4696f.jpg', posicao: '50% 50%', legenda: 'Estar junto aos caixilhos, emoldurado pela viga e pelo pilar de concreto' },
 };
 
 /**
