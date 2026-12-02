@@ -7,13 +7,13 @@ import Figura from '../components/Figura.astro';
 import Ficha from '../components/Ficha.astro';
 import { curadoria, foto } from '../lib/fotos';
 import { nome, nomeCompleto, posicao, servicos, sobre } from '../data/escritorio';
-import { credito, href, inseparavel, larguras, ordenarObras, SEP } from '../lib/config';
+import { credito, href, inseparavel, larguras, OBRA_ABERTURA, ordenarObras, SEP } from '../lib/config';
 
 const projetos = ordenarObras(await getCollection('projetos'));
 
-// Abertura: a obra mais recente, na foto de abertura da página dela, sangrando até a largura do original
-// (régua §7: nunca acima de 100%). Hoje, a Cozinha Tremembé (022, a cozinha vista pela treliça, 2400 px).
-const recente = projetos[0].data;
+// Abertura: a obra escolhida em OBRA_ABERTURA, na foto de abertura da página dela, sangrando até a largura
+// do original (régua §7: nunca acima de 100%). Hoje, a Cozinha Tremembé (022, a cozinha vista pela treliça, 2400 px).
+const recente = (projetos.find((p) => p.data.numero === OBRA_ABERTURA) ?? projetos[0]).data;
 const heroAbertura = curadoria(recente.pasta).hero;
 const imgAbertura = foto(recente.pasta, heroAbertura.arquivo);
 const creditoAbertura = credito(recente.pasta, heroAbertura.arquivo);
@@ -45,7 +45,7 @@ const fotoEscritorio = foto('home', '003_8e604096.jpg');
       <figcaption class="wrap">
         <a class="obra-ficha" href={href(`projetos/${recente.slug}/`)} style={`--cor:${recente.cor}`}>
           <span class="rotulo">{recente.titulo}</span>
-          <Ficha itens={[recente.original, recente.tombamento, recente.intervencao, recente.anos]} />
+          <Ficha itens={[recente.original, recente.tombamento, recente.intervencao]} />
           {creditoAbertura && <span class="credito">foto: {creditoAbertura}</span>}
         </a>
       </figcaption>

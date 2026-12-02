@@ -19,7 +19,9 @@ const projetos = defineCollection({
     anoOriginal: z.string().default(''),
     tombamento: z.string().default(''),
     intervencao: z.string(),
-    anos: z.string(), // "2013–2014"
+    // anos da obra: não aparece no site (decisão de 02/12/2026: sem datas de projeto);
+    // fica só para os geradores de cartão, flyer e Instagram que ainda leem o campo
+    anos: z.string().default(''),
     cor: z.string(), // cor da obra: só o fio no topo da ficha (régua §3)
     corNome: z.string(),
     pasta: z.string(), // src/assets/fotos/<pasta>

@@ -7,7 +7,7 @@ import { fatorRecorte, href, larguras, nomeIndice, quadros, sizesRecorte } from 
 
 /**
  * Cartão de uma obra nos índices (home e /projetos): foto 4:5, fio de 2 px na cor da obra,
- * nome e a ficha completa (original · tombamento · intervenção · anos), no mesmo componente
+ * nome e a ficha completa (original · tombamento · intervenção; sem datas de projeto), no mesmo componente
  * da página do projeto (Ficha.astro). Sem número: a grade vai da obra mais recente à mais antiga.
  * O cartão inteiro é o link; um clique ou toque abre o projeto.
  * `proporcao` é a da caixa da foto (largura/altura: 3/2 na home, 4/5 em /projetos); `sizes`
@@ -39,6 +39,6 @@ const sizesFinal = sizesRecorte(sizes, fatorRecorte(img, proporcao));
   </span>
   <div class="obra-ficha">
     <span class="nome">{nomeIndice(d)}</span>
-    <Ficha itens={[d.original, d.tombamento, d.intervencao, d.anos]} />
+    <Ficha itens={[d.original, d.tombamento, d.intervencao]} />
   </div>
 </a>

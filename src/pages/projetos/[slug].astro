@@ -62,6 +62,8 @@ const capitulos = multi
       })
       .filter((c) => c.itens.length > 0)
   : [];
+// antes da reforma (Lausanne 14): seção própria depois da galeria
+const antes: Item[] = (cur.antes ?? []).map(item);
 const tituloObra = tituloCapitulo(cur.capitulos.find((c) => /obras/i.test(c.titulo))?.titulo ?? 'Fase de obras');
 
 const heroLegenda = legenda(hero);
@@ -113,7 +115,7 @@ const og = { src: `/og/${d.slug}.jpg`, largura: r.saidaL, altura: r.saidaA, alt:
         {d.subtitulo && <p class="subtitulo">{d.subtitulo}</p>}
       </div>
       <div class="proj-cab">
-        <Ficha itens={[d.original, d.tombamento, d.intervencao, d.anos]} />
+        <Ficha itens={[d.original, d.tombamento, d.intervencao]} />
         {creditoObra && <p class="ficha">foto: {creditoObra}</p>}
       </div>
     </header>
@@ -146,6 +148,15 @@ const og = { src: `/og/${d.slug}.jpg`, largura: r.saidaL, altura: r.saidaA, alt:
         <Figuras itens={c.itens} docs={c.docs} />
       </section>
     ))}
+
+    {antes.length > 0 && (
+      <section class="secao" aria-label="Antes da reforma">
+        <div class="secao-cab rotulo">
+          <h2 class="rotulo">Antes da reforma</h2>
+        </div>
+        <Figuras itens={antes} />
+      </section>
+    )}
 
     <DiarioObra pasta={d.pasta} fotos={cur.obra} titulo={tituloObra} />
 

@@ -30,7 +30,14 @@ export const quadros: Record<string, Quadro> = {
   '06': { pasta: 'capas-projetos', arquivo: '006_cff1282f.jpg', posicao: '50% 50%', legenda: LEGENDA_LAUSANNE },
   '08': { pasta: '08-studio-bh', arquivo: '002_992e4501.jpg', posicao: '50% 50%', legenda: 'Estante de madeira com cabideiro, nichos iluminados e cozinha compacta' },
   '07': { pasta: '07-cozinha-tremembe', arquivo: '006_ad101a9f.jpg', posicao: '50% 50%', legenda: 'A cozinha vista do ambiente vizinho, sob o forro de madeira' },
+  '09': { pasta: '09-lausanne-14', arquivo: '003_622720f6.jpg', posicao: '50% 50%', legenda: 'A estante vista do estar: prateleiras de madeira, painel ripado e a mesa de jantar' },
 };
+
+/**
+ * Obra da foto de abertura da home. Escolha explícita, separada da ordem dos índices: a Cozinha
+ * Tremembé tem fotos de 2400 px; as do Lausanne 14 chegaram pelo WhatsApp com 1280 px.
+ */
+export const OBRA_ABERTURA = '07';
 
 /** Decisões de edição da Opção B sobre a curadoria: hero por projeto e enquadramento (object-position) de fotos específicas. */
 export const heroB: Record<string, string> = {
@@ -71,9 +78,10 @@ export function tituloCapitulo(t: string): string {
   return t
     .toLowerCase()
     .replace(/^fase de obras$/, 'Fase de obras')
-    .replace(/^nova praça - 2012$/, 'Nova praça, 2012')
+    // sem datas de projeto no site (02/12/2026): os anos saem dos títulos dos capítulos do projeto
+    .replace(/^nova praça - 2012$/, 'Nova praça')
     .replace(/^antiga praça - anos 70$/, 'Antiga praça, anos 1970')
-    .replace(/^estudos e projetos 1990 \/ 2007$/, 'Estudos e projetos, 1990–2007')
+    .replace(/^estudos e projetos 1990 \/ 2007$/, 'Estudos e projetos')
     .replace(/^(\w)/, (c) => c.toUpperCase());
 }
 
@@ -105,10 +113,12 @@ export function larguras(img: ImageMetadata, base: number[] = [480, 800, 1200, 1
 }
 
 /**
- * Ordem das obras nos índices e no anterior/próximo: da mais recente para a mais antiga, pelo
- * último ano de `anos`; no empate, pelo número. O número continua sendo o da obra (URL, ficha).
+ * Ordem das obras nos índices, da mais recente para a mais antiga, pelo número da obra.
+ * Lista explícita: o site não mostra datas de projeto (02/12/2026), então a ordem não sai mais
+ * do campo `anos`. Obra nova entra no começo; obra fora da lista vai para o fim, pelo número.
  */
-export function ordenarObras<T extends { data: { anos: string; numero: string } }>(lista: T[]): T[] {
-  const ultimoAno = (anos: string) => Math.max(...(anos.match(/\d{4}/g) ?? ['0']).map(Number));
-  return [...lista].sort((a, b) => ultimoAno(b.data.anos) - ultimoAno(a.data.anos) || a.data.numero.localeCompare(b.data.numero));
+export const ORDEM_OBRAS = ['09', '07', '08', '01', '02', '04', '05', '06'];
+export function ordenarObras<T extends { data: { numero: string } }>(lista: T[]): T[] {
+  const pos = (n: string) => { const i = ORDEM_OBRAS.indexOf(n); return i < 0 ? ORDEM_OBRAS.length : i; };
+  return [...lista].sort((a, b) => pos(a.data.numero) - pos(b.data.numero) || a.data.numero.localeCompare(b.data.numero));
 }

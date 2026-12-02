@@ -1,0 +1,29 @@
+{
+ "pasta": "09-lausanne-14",
+ "capa": { "arquivo": "003_622720f6.jpg", "legenda": "A estante vista do estar: prateleiras de madeira, painel ripado e a mesa de jantar", "orientacao": "paisagem" },
+ "hero": { "arquivo": "001_87e9ebe6.jpg", "legenda": "Jantar e estar em um só ambiente, entre a estante de madeira e os caixilhos voltados para as árvores", "orientacao": "paisagem" },
+ "destaques": [
+  { "arquivo": "002_4a0823e2.jpg", "legenda": "Prateleiras de madeira presas a montantes de ferro, diante do painel ripado", "orientacao": "retrato" },
+  { "arquivo": "003_622720f6.jpg", "legenda": "A estante vista do estar: prateleiras de madeira, painel ripado e a mesa de jantar", "orientacao": "paisagem" },
+  { "arquivo": "004_d1361c14.jpg", "legenda": "Mesa de jantar sob o anel de luz, com o pilar e a parede de concreto aparente ao fundo", "orientacao": "paisagem" },
+  { "arquivo": "005_2bbd3151.jpg", "legenda": "Copa com mesa redonda no eixo da cozinha, entre a parede de tijolos e a marcenaria azul", "orientacao": "retrato" },
+  { "arquivo": "006_db90f4e7.jpg", "legenda": "Ilha com cooktop sob a coifa suspensa, diante dos armários azuis e da bancada da cuba", "orientacao": "paisagem" },
+  { "arquivo": "007_503faac7.jpg", "legenda": "A cozinha no eixo do apartamento, com o estar e os caixilhos ao fundo", "orientacao": "paisagem" },
+  { "arquivo": "008_8eda5556.jpg", "legenda": "Copa com adegas e nicho de madeira iluminado na marcenaria azul", "orientacao": "paisagem" },
+  { "arquivo": "009_947e3d37.jpg", "legenda": "Bancada com cuba esculpida e duas torneiras, sob o espelho e o rasgo de luz no forro", "orientacao": "retrato" },
+  { "arquivo": "010_30b90b68.jpg", "legenda": "Banheira sob a janela de cantos arredondados", "orientacao": "paisagem" },
+  { "arquivo": "011_15917d04.jpg", "legenda": "Corredor com painel ripado de madeira e lavatório junto à parede", "orientacao": "retrato" },
+  { "arquivo": "012_21f107f0.jpg", "legenda": "Biblioteca junto à parede de concreto aparente, com a mesa de trabalho diante dos caixilhos", "orientacao": "paisagem" },
+  { "arquivo": "013_4026c510.jpg", "legenda": "A estante acompanha a mesa de jantar até a cozinha, ao fundo", "orientacao": "paisagem" },
+  { "arquivo": "014_e7c4696f.jpg", "legenda": "Estar junto aos caixilhos, emoldurado pela viga e pelo pilar de concreto", "orientacao": "paisagem" }
+ ],
+ "antes": [
+  { "arquivo": "015_33bd505e.jpg", "legenda": "Sala com divisória de espelhos até os caixilhos e o piso de tacos", "orientacao": "paisagem" },
+  { "arquivo": "016_dac69c5f.jpg", "legenda": "Sala com divisórias de vidro e madeira e sanca de gesso", "orientacao": "paisagem" },
+  { "arquivo": "017_0b9e6340.jpg", "legenda": "Sala vazia, com porta de madeira e abertura emoldurada na parede", "orientacao": "paisagem" },
+  { "arquivo": "018_425658e7.jpg", "legenda": "Entrada com armários escuros e a cozinha ao fundo", "orientacao": "paisagem" },
+  { "arquivo": "019_61cd15de.jpg", "legenda": "Cozinha sob a faixa de caixilhos", "orientacao": "paisagem" },
+  { "arquivo": "020_6f7e9942.jpg", "legenda": "Banheiro com piso de mármore e as janelas de cantos arredondados", "orientacao": "paisagem" }
+ ],
+ "documentos": [], "capitulos": [], "obra": [], "descartadas": [], "slides_titulo": []
+}

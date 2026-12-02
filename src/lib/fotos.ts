@@ -51,6 +51,8 @@ export interface Curadoria {
   obra: FotoCurada[];
   descartadas: { arquivo: string; motivo: string }[];
   slides_titulo: { arquivo: string; texto: string }[];
+  /** Fotos do imóvel antes da reforma (Lausanne 14): seção própria no fim da página. */
+  antes?: FotoCurada[];
 }
 
 const curadorias = import.meta.glob<{ default: Curadoria }>('/src/data/curadoria/*.json', { eager: true });
