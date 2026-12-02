@@ -34,10 +34,21 @@ export const quadros: Record<string, Quadro> = {
 };
 
 /**
- * Obra da foto de abertura da home. Escolha explícita, separada da ordem dos índices: a Cozinha
- * Tremembé tem fotos de 2400 px; as do Lausanne 14 chegaram pelo WhatsApp com 1280 px.
+ * Fotos que se alternam na abertura da home (pedido de 02/12/2026), na ordem da troca.
+ * Só entram fotos de paisagem com 2000 px ou mais: a abertura sangra até a largura do original
+ * (régua §7, nunca acima de 100%), e todas dividem a mesma caixa. Por isso ficam de fora, por ora,
+ * o Lausanne 14 (1280 px, WhatsApp) e a fachada do Lausanne (1500 px).
+ * A legenda vem da curadoria da obra.
  */
-export const OBRA_ABERTURA = '07';
+export interface FotoAbertura { numero: string; pasta: string; arquivo: string }
+export const ABERTURA_HOME: FotoAbertura[] = [
+  { numero: '07', pasta: '07-cozinha-tremembe', arquivo: '022_ea2a7d4e.jpg' }, // 2400 px, a treliça
+  { numero: '02', pasta: '02-louveira-1', arquivo: '003_860d06ac.jpg' }, // 2000 px, venezianas e painéis
+  { numero: '01', pasta: '01-casa-de-praia', arquivo: '006_a15ddf60.jpg' }, // 2000 px, fachada e coqueiros
+  { numero: '07', pasta: '07-cozinha-tremembe', arquivo: '019_d14b0783.jpg' }, // 2400 px, a ilha no eixo
+];
+/** Tempo de cada foto na abertura, em milissegundos. */
+export const ABERTURA_INTERVALO = 6000;
 
 /** Decisões de edição da Opção B sobre a curadoria: hero por projeto e enquadramento (object-position) de fotos específicas. */
 export const heroB: Record<string, string> = {

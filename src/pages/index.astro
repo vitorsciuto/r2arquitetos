@@ -7,16 +7,21 @@ import Figura from '../components/Figura.astro';
 import Ficha from '../components/Ficha.astro';
 import { curadoria, foto } from '../lib/fotos';
 import { nome, nomeCompleto, posicao, servicos, sobre } from '../data/escritorio';
-import { credito, href, inseparavel, larguras, OBRA_ABERTURA, ordenarObras, SEP } from '../lib/config';
+import { ABERTURA_HOME, ABERTURA_INTERVALO, credito, href, inseparavel, larguras, ordenarObras, SEP } from '../lib/config';
 
 const projetos = ordenarObras(await getCollection('projetos'));
 
-// Abertura: a obra escolhida em OBRA_ABERTURA, na foto de abertura da página dela, sangrando até a largura
-// do original (régua §7: nunca acima de 100%). Hoje, a Cozinha Tremembé (022, a cozinha vista pela treliça, 2400 px).
-const recente = (projetos.find((p) => p.data.numero === OBRA_ABERTURA) ?? projetos[0]).data;
-const heroAbertura = curadoria(recente.pasta).hero;
-const imgAbertura = foto(recente.pasta, heroAbertura.arquivo);
-const creditoAbertura = credito(recente.pasta, heroAbertura.arquivo);
+// Abertura: as fotos de ABERTURA_HOME se alternam, sangrando até a largura do original (régua §7: nunca
+// acima de 100%). Todas dividem a mesma caixa, que vai até a largura da menor delas.
+const slides = ABERTURA_HOME.map((s) => {
+  const obra = projetos.find((p) => p.data.numero === s.numero);
+  if (!obra) throw new Error(`Abertura: obra ${s.numero} não existe`);
+  const cur = curadoria(s.pasta);
+  const curada = [cur.hero, cur.capa, ...cur.destaques, ...cur.obra].find((f) => f.arquivo === s.arquivo);
+  if (!curada) throw new Error(`Abertura: ${s.pasta}/${s.arquivo} sem legenda na curadoria`);
+  return { d: obra.data, img: foto(s.pasta, s.arquivo), legenda: curada.legenda, credito: credito(s.pasta, s.arquivo) };
+});
+const larguraAbertura = Math.min(...slides.map((s) => s.img.width));
 
 // Escritório: foto da fachada do Edifício Louveira (home/003, 2000 px)
 const fotoEscritorio = foto('home', '003_8e604096.jpg');
@@ -31,23 +36,34 @@ const fotoEscritorio = foto('home', '003_8e604096.jpg');
       {/* frase do escritório (servicos.diferencial, texto do Wix), curta como a abertura do Cedo */}
       <p class="frase-abertura">{inseparavel(servicos.diferencial).replace(/-/g, '‑')}</p>
     </div>
-    <figure class="sangra abertura-foto" style={`--largura-original:${imgAbertura.width}px`}>
-      <Picture
-        src={imgAbertura}
-        widths={larguras(imgAbertura, [900, 1400, 2000])}
-        sizes="(max-width: 719px) 170vw, (max-width: 1079px) 130vw, 100vw"
-        formats={['avif', 'webp']}
-        alt={heroAbertura.legenda}
-        loading="eager"
-        fetchpriority="high"
-        decoding="sync"
-      />
-      <figcaption class="wrap">
-        <a class="obra-ficha" href={href(`projetos/${recente.slug}/`)} style={`--cor:${recente.cor}`}>
-          <span class="rotulo">{recente.titulo}</span>
-          <Ficha itens={[recente.original, recente.tombamento, recente.intervencao]} />
-          {creditoAbertura && <span class="credito">foto: {creditoAbertura}</span>}
-        </a>
+    <figure class="sangra abertura-foto" style={`--largura-original:${larguraAbertura}px`} data-abertura data-intervalo={ABERTURA_INTERVALO}>
+      <div class="abertura-imagens">
+        {slides.map((s, i) => (
+          <div class:list={['abertura-slide', { ativo: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
+            <Picture
+              src={s.img}
+              widths={larguras(s.img, [900, 1400, 2000])}
+              sizes="(max-width: 719px) 170vw, (max-width: 1079px) 130vw, 100vw"
+              formats={['avif', 'webp']}
+              alt={s.legenda}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : 'low'}
+              decoding={i === 0 ? 'sync' : 'async'}
+            />
+          </div>
+        ))}
+      </div>
+      <figcaption class="wrap abertura-legenda">
+        <div class="abertura-legendas">
+          {slides.map((s, i) => (
+            <a class:list={['obra-ficha', 'abertura-slide-leg', { ativo: i === 0 }]} href={href(`projetos/${s.d.slug}/`)} style={`--cor:${s.d.cor}`}>
+              <span class="rotulo">{s.d.titulo}</span>
+              <Ficha itens={[s.d.original, s.d.tombamento, s.d.intervencao]} />
+              {s.credito && <span class="credito">foto: {s.credito}</span>}
+            </a>
+          ))}
+        </div>
+        <button type="button" class="abertura-pausa link" aria-pressed="false" hidden>pausar</button>
       </figcaption>
     </figure>
   </div>
@@ -74,3 +90,38 @@ const fotoEscritorio = foto('home', '003_8e604096.jpg');
     </div>
   </section>
 </Layout>
+
+<script>
+  // Abertura: troca as fotos de ABERTURA_HOME. Sem JS, fica a primeira. Com "reduzir movimento" no
+  // sistema, começa parada (o botão retoma). O botão pausar atende a WCAG 2.2.2 (conteúdo que se move sozinho).
+  const fig = document.querySelector<HTMLElement>('[data-abertura]');
+  if (fig) {
+    const imgs = [...fig.querySelectorAll<HTMLElement>('.abertura-slide')];
+    const legs = [...fig.querySelectorAll<HTMLElement>('.abertura-slide-leg')];
+    const botao = fig.querySelector<HTMLButtonElement>('.abertura-pausa');
+    const intervalo = Number(fig.dataset.intervalo) || 6000;
+    if (imgs.length > 1 && botao) {
+      let atual = 0;
+      let pausado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let timer: number | undefined;
+      const mostra = (n: number) => {
+        imgs[atual].classList.remove('ativo'); imgs[atual].setAttribute('aria-hidden', 'true');
+        legs[atual].classList.remove('ativo');
+        atual = n;
+        imgs[atual].classList.add('ativo'); imgs[atual].removeAttribute('aria-hidden');
+        legs[atual].classList.add('ativo');
+      };
+      const agenda = () => {
+        window.clearTimeout(timer);
+        if (pausado || document.hidden) return;
+        timer = window.setTimeout(() => { mostra((atual + 1) % imgs.length); agenda(); }, intervalo);
+      };
+      const rotulo = () => { botao.textContent = pausado ? 'continuar' : 'pausar'; botao.setAttribute('aria-pressed', String(pausado)); };
+      botao.addEventListener('click', () => { pausado = !pausado; rotulo(); agenda(); });
+      document.addEventListener('visibilitychange', agenda);
+      botao.hidden = false;
+      rotulo();
+      agenda();
+    }
+  }
+</script>

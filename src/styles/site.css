@@ -269,6 +269,17 @@ body { overflow-x: clip; }
 .abertura-foto .obra-ficha .rotulo { display: block; margin-bottom: 2px; }
 .abertura-foto .obra-ficha .ficha { display: inline; }
 .abertura-foto .credito { display: block; margin-top: 4px; font-size: var(--t13); }
+/* abertura que alterna fotos: imagens e legendas empilhadas na mesma célula; só a ativa aparece */
+.abertura-imagens, .abertura-legendas { display: grid; }
+.abertura-slide, .abertura-slide-leg { grid-area: 1 / 1; }
+.abertura-slide { opacity: 0; transition: opacity 1.2s ease; }
+.abertura-slide-leg { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+.abertura-slide.ativo { opacity: 1; }
+.abertura-slide-leg.ativo { opacity: 1; visibility: visible; transition: opacity .6s ease .3s, visibility 0s; }
+.abertura-legenda { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.abertura-legendas { flex: 1; min-width: 0; }
+.abertura-pausa { flex: none; font: inherit; font-size: var(--t13); color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .abertura-slide, .abertura-slide-leg, .abertura-slide-leg.ativo { transition: none; } }
 @media (hover: hover) { .abertura-foto a.obra-ficha:hover .rotulo { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--marca); } }
 
 /* índice: três colunas de retratos, como o Cedo; nome e ficha discretos abaixo */
